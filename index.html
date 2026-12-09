@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>ASTRO MATH: Journey Through the Galaxy</title>
+<meta name="claude:search" content="Game edukasi matematika bertema eksplorasi galaksi. Pemain menjadi astronot, menjelajahi 4 planet untuk belajar kombinatorika, kaidah pencacahan, permutasi, dan peluang lewat soal pilihan ganda, lalu menghadapi Final Galaxy Challenge dan mendapat sertifikat. Ada XP, koin, badge, Learning Center, dan statistik.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--nv:#070b24;--pu:#7b3cff;--bl:#2d6bff;--cy:#35f3ff;--pk:#ff3df2;--gd:#ffd24a;--tx:#eaf0ff;--mu:#97a3d6;--ln:rgba(120,130,255,.3);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{height:100%}*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100%;background:radial-gradient(ellipse at 15% 0,#2b1370,transparent 55%),radial-gradient(ellipse at 90% 80%,#0a3c7a,transparent 50%),var(--nv);color:var(--tx);font:500 18px Rajdhani,"Segoe UI",sans-serif;overflow-x:hidden}
+h1,h2,h3,.o{font-family:Orbitron,"Trebuchet MS",sans-serif;margin:0}
+#st{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.neb{position:fixed;border-radius:50%;filter:blur(70px);opacity:.35;z-index:0;animation:dr 22s ease-in-out infinite alternate}
+.n1{width:320px;height:320px;background:var(--pk);left:-80px;top:40%}.n2{width:380px;height:380px;background:var(--bl);right:-100px;top:-60px;animation-delay:-8s}
+@keyframes dr{to{transform:translate(60px,-40px) scale(1.2)}}
+.met{position:fixed;width:140px;height:2px;background:linear-gradient(90deg,transparent,#fff);z-index:0;top:-10px;left:100%;transform:rotate(-35deg);animation:mt 7s linear infinite;opacity:0}
+.met:nth-of-type(4){animation-delay:3s;top:20%}.met:nth-of-type(5){animation-delay:5s;top:50%}
+@keyframes mt{0%{transform:translate(0,0) rotate(-35deg);opacity:1}15%{opacity:1}30%,100%{transform:translate(-1400px,800px) rotate(-35deg);opacity:0}}
+main{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:18px 14px 50px;min-height:100vh}
+.box{background:rgba(14,18,52,.75);border:1px solid var(--ln);border-radius:16px;padding:16px;backdrop-filter:blur(6px);box-shadow:0 0 26px rgba(80,70,255,.18)}
+.btn{display:block;width:100%;background:linear-gradient(90deg,var(--pu),var(--bl));color:#fff;border:0;border-radius:12px;padding:13px 18px;font:700 18px Rajdhani,sans-serif;cursor:pointer;box-shadow:0 0 16px rgba(45,107,255,.55);margin-top:10px}
+.btn.pk{background:linear-gradient(90deg,var(--pk),var(--pu));box-shadow:0 0 16px rgba(255,61,242,.5)}
+.btn.gh{background:transparent;border:1px solid var(--ln);box-shadow:none;color:var(--mu)}
+.btn:hover{filter:brightness(1.15)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+input{width:100%;background:#0a0e30;border:1px solid var(--ln);color:var(--tx);border-radius:10px;padding:11px;font:inherit}
+.bar{height:8px;border-radius:5px;background:#0a0e30;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--pk));transition:width .6s}
+#menu{text-align:center;padding-top:6vh}
+#menu h1{font-size:clamp(40px,11vw,86px);letter-spacing:.06em;background:linear-gradient(90deg,var(--cy),var(--pu),var(--pk));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(123,60,255,.7))}
+#menu .tag{color:var(--mu);margin:4px 0 12px;letter-spacing:.2em;font-size:15px}
+.hero{height:130px;position:relative}.hero svg{position:absolute;left:0;top:30px;animation:fly 9s ease-in-out infinite}
+@keyframes fly{0%{transform:translateX(-60px) rotate(70deg)}50%{transform:translateX(calc(50vw - 20px)) translateY(-26px) rotate(90deg)}100%{transform:translateX(calc(100vw + 20px)) rotate(110deg)}}
+.mm{max-width:420px;margin:0 auto}
+.sr{display:flex;justify-content:space-between;color:var(--mu);margin-top:12px}.sr b{color:var(--gd)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.top h2{font-size:clamp(16px,4vw,24px);color:var(--cy)}.top .btn{width:auto;margin:0;padding:8px 14px;font-size:16px}
+#mapbox{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:26px 10px;padding:70px 6px 20px}
+.nd{position:relative;text-align:center;cursor:pointer;background:none;border:0;color:var(--tx);font:inherit;padding:0}
+.sph{width:96px;height:96px;border-radius:50%;margin:0 auto 8px;position:relative;animation:fl 5s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-8px)}}@keyframes sp{to{transform:rotate(360deg)}}
+.p0 .sph{background:radial-gradient(circle at 30% 30%,#aff,#2d6bff 55%,#0a1a6b);box-shadow:0 0 30px var(--bl)}
+.p1 .sph{background:radial-gradient(circle at 35% 30%,#ffd6fc,var(--pk) 45%,#5a0b6b);box-shadow:0 0 30px var(--pk)}
+.p1 .sph:after,.p2 .sph:after{content:"";position:absolute;left:-22px;right:-22px;top:38px;height:20px;border:3px solid rgba(255,255,255,.55);border-radius:50%;transform:rotate(-18deg)}
+.p2 .sph{background:radial-gradient(circle at 35% 30%,#d8c2ff,var(--pu) 50%,#240a64);box-shadow:0 0 30px var(--pu)}
+.p3 .sph,.p4 .sph{background:radial-gradient(circle,#000 36%,transparent 38%),conic-gradient(var(--pk),var(--cy),var(--pu),var(--pk));animation:sp 6s linear infinite;box-shadow:0 0 34px var(--pu)}
+.p4 .sph{background:radial-gradient(circle,#fff 6%,#ffd24a 12%,transparent 14%),conic-gradient(#ffd24a,var(--pk),var(--bl),#ffd24a)}
+.nd.lk .sph{filter:grayscale(1) brightness(.5);animation:none}
+.nd b{display:block;font:700 13px Orbitron,sans-serif}.nd small{color:var(--mu)}
+.bd{position:absolute;top:-6px;right:calc(50% - 64px);font-size:22px}
+.ast{position:absolute;font-size:22px;animation:fl 6s ease-in-out infinite;opacity:.7}
+#ship{position:absolute;left:0;top:0;transition:transform .95s cubic-bezier(.5,0,.2,1);z-index:3;pointer-events:none}
+.gh2{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:16px;flex-wrap:wrap}
+.chip{background:#0a0e30;border:1px solid var(--ln);border-radius:20px;padding:3px 12px}.chip.t.lo{border-color:#ff5577;color:#ff8aa0}
+.story{font-size:21px;line-height:1.4;margin:14px 0}
+.dif{font:700 12px Orbitron,sans-serif;padding:2px 10px;border-radius:12px;border:1px solid}.d0{color:#5dffa8}.d1{color:var(--gd)}.d2{color:var(--pk)}
+.op{display:block;width:100%;text-align:left;background:#0a0e30;color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:13px 16px;margin-top:9px;font:600 20px Rajdhani,sans-serif;cursor:pointer}
+.op:hover:not(:disabled){border-color:var(--cy);box-shadow:0 0 12px var(--cy)}
+.op.ok{border-color:#3dff9a;background:rgba(61,255,154,.15);box-shadow:0 0 14px #3dff9a}.op.no{border-color:#ff5577;background:rgba(255,85,119,.15);animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{margin-top:12px;border-left:4px solid var(--cy);padding:8px 12px;background:rgba(53,243,255,.07);border-radius:6px}
+.res{text-align:center}.res h2{font-size:clamp(22px,6vw,34px);color:var(--cy)}.stars{font-size:40px;letter-spacing:6px;margin:8px 0}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:12px 0}.gr div{background:#0a0e30;border:1px solid var(--ln);border-radius:10px;padding:10px;text-align:center}.gr b{display:block;font:800 20px Orbitron,sans-serif;color:var(--gd)}
+details{background:rgba(14,18,52,.75);border:1px solid var(--ln);border-radius:12px;margin-bottom:8px;padding:10px 14px}summary{cursor:pointer;font:700 15px Orbitron,sans-serif;color:var(--cy)}
+.fm{background:#0a0e30;border:1px dashed var(--pk);border-radius:8px;padding:8px 12px;margin:8px 0;font:600 17px "Courier New",monospace;color:#ffd0fb}
+details ol{margin:6px 0;padding-left:22px}
+#ov{position:fixed;inset:0;background:rgba(3,5,20,.88);z-index:20;display:grid;place-items:center;padding:20px}#ov .box{width:100%;max-width:340px;text-align:center}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--pu);padding:10px 18px;border-radius:24px;z-index:30;box-shadow:0 0 20px var(--pu);text-align:center}
+.pt{position:fixed;z-index:25;pointer-events:none;animation:pt .95s ease-out forwards}
+@keyframes pt{to{transform:translate(var(--x),var(--y)) scale(.2) rotate(240deg);opacity:0}}
+.cert{text-align:center;border:3px double var(--gd);border-radius:14px;padding:26px 14px;background:radial-gradient(circle,rgba(123,60,255,.3),rgba(7,11,36,.9));box-shadow:0 0 40px rgba(255,210,74,.35)}
+.cert h2{font-size:clamp(24px,7vw,42px);color:var(--gd)}.cert .nm{font:800 clamp(24px,7vw,40px) Orbitron,sans-serif;margin:12px 0;color:var(--cy)}
+.ac{display:flex;gap:10px;align-items:center;padding:6px 0;opacity:.4}.ac.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="st" aria-hidden="true"></canvas><div class="neb n1"></div><div class="neb n2"></div><i class="met"></i><i class="met"></i><i class="met"></i>
+<main>
+<section id="menu">
+  <p class="tag">JOURNEY THROUGH THE GALAXY</p><h1>ASTRO MATH</h1>
+  <div class="hero" id="hero"></div>
+  <div class="mm">
+    <input id="nm" maxlength="30" placeholder="Nama lengkap" aria-label="Nama lengkap" autocomplete="off">
+    <input id="un" maxlength="16" placeholder="Username astronot (mis. nova_07)" aria-label="Username astronot" autocomplete="off" style="margin-top:8px">
+    <input id="kl" maxlength="14" placeholder="Kelas (mis. XII IPA 1)" aria-label="Kelas" autocomplete="off" style="margin-top:8px">
+    <p id="nmerr" style="color:#ff8aa0;margin:4px 0 0;min-height:22px" role="alert"></p>
+    <button class="btn pk" onclick="go()">🚀 START JOURNEY</button>
+    <button class="btn" onclick="show('how')">HOW TO PLAY</button>
+    <button class="btn" onclick="show('learn')">LEARNING MATERIAL</button>
+    <button class="btn gh" onclick="show('stats')">📊 Statistik Pemain</button>
+    <div class="sr"><span>Skor tertinggi: <b id="hi">0</b></span><span>Level <b id="lvm">1</b></span></div>
+    <div class="bar"><i id="pgm"></i></div><div style="color:var(--mu);font-size:15px" id="pgt"></div>
+  </div>
+</section>
+
+<section id="map" hidden>
+  <div class="top"><button class="btn gh" onclick="show('menu')">← Menu</button><h2>GALAXY MAP</h2><button class="btn gh" onclick="show('learn')">📚</button></div>
+  <div class="gh2"><span class="chip" id="mi"></span><span class="chip">⭐ XP <b id="mxp"></b></span><span class="chip">🪙 <b id="mco"></b></span></div>
+  <div class="bar"><i id="pgp"></i></div>
+  <div id="mapbox"></div>
+  <p style="color:var(--mu);text-align:center">Tap planet untuk terbang. Selesaikan ≥3 dari 5 soal untuk membuka planet berikutnya.</p>
+  <button class="btn pk" id="certb" hidden onclick="rCert()">🏆 Lihat Sertifikat</button>
+</section>
+
+<section id="game" hidden>
+  <div class="box">
+    <div class="gh2"><span class="chip" id="gp"></span><span class="chip">Skor <b id="gs">0</b></span><span class="chip" id="gk"></span><span class="chip t" id="gt"></span><button class="btn gh" style="width:auto;margin:0;padding:4px 12px" onclick="pz()" aria-label="Pause">⏸</button></div>
+    <div class="bar"><i id="gb"></i></div>
+    <span class="dif" id="gd"></span>
+    <div class="story" id="gq"></div><div id="go"></div><div class="fb" id="fb" hidden></div>
+  </div>
+</section>
+
+<section id="result" hidden><div class="box res" id="rb"></div></section>
+<section id="cert" hidden><div class="cert" id="cb"></div><button class="btn" onclick="show('menu')">Kembali ke Menu</button></section>
+
+<section id="how" hidden>
+  <div class="top"><button class="btn gh" onclick="show('menu')">← Menu</button><h2>HOW TO PLAY</h2></div>
+  <div class="box"><ol style="line-height:1.55;padding-left:22px">
+  <li>Masukkan nama astronot, lalu tekan <b>START JOURNEY</b>.</li>
+  <li>Pilih planet di Galaxy Map. Tiap planet punya 5 soal: 2 Easy, 2 Medium, 1 Hard.</li>
+  <li>Soal Medium punya timer 30 detik, Hard 45 detik. Easy tanpa timer.</li>
+  <li>Skor = poin kesulitan + bonus sisa waktu + bonus jawaban benar beruntun (maks +100).</li>
+  <li>Benar ≥3 dari 5 = planet selesai, badge didapat, planet berikutnya terbuka.</li>
+  <li>Selesaikan 4 planet untuk membuka <b>FINAL GALAXY CHALLENGE</b> (10 soal campuran, lulus jika benar ≥7).</li>
+  <li>Bingung? Buka <b>Learning Center</b> untuk rumus dan contoh. Tombol ⏸ untuk jeda atau mengulang.</li></ol></div>
+</section>
+
+<section id="learn" hidden>
+  <div class="top"><button class="btn gh" onclick="show('menu')">← Menu</button><h2>LEARNING CENTER</h2></div>
+  <div id="lc"></div>
+</section>
+
+<section id="stats" hidden>
+  <div class="top"><button class="btn gh" onclick="show('menu')">← Menu</button><h2>STATISTIK</h2></div>
+  <div class="box"><div class="gr" id="sg"></div><h3 style="font-size:14px;color:var(--cy);margin:12px 0 4px">ACHIEVEMENT</h3><div id="sa"></div>
+  <button class="btn gh" id="rs" onclick="rst()">Reset semua progres</button></div>
+</section>
+</main>
+<div id="ov" hidden><div class="box"><h2 class="o" style="color:var(--cy)">PAUSE</h2>
+  <button class="btn" onclick="rz()">▶ Lanjutkan</button><button class="btn pk" onclick="begin(G.p)">↻ Restart misi</button>
+  <button class="btn gh" id="mt" onclick="mute=!mute;this.textContent=mute?'🔇 Suara mati':'🔊 Suara hidup'">🔊 Suara hidup</button>
+  <button class="btn gh" onclick="quit()">Keluar ke peta</button></div></div>
+<div id="toast" hidden></div>
+
+<script>
+var $=i=>document.getElementById(i),K="astro_math_v1",mute=0,G=null,AC,
+S={name:"",xp:0,coins:0,hi:0,tot:0,done:[0,0,0,0],fin:0,ach:[],ans:0,cor:0,ms:0};
+S.user="";S.cls="";try{var r0=JSON.parse(localStorage.getItem(K));if(r0)Object.assign(S,r0)}catch(e){}
+var sv=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}},
+lv=()=>Math.floor(Math.sqrt(S.xp/100))+1,
+cl=()=>S.done.reduce((a,b)=>a+b,0)+S.fin,
+shuf=a=>{a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a},
+fm=n=>Number(n).toLocaleString("id-ID");
+function snd(f,d,t){if(mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.type=t||"sine";o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
+var ok=()=>{snd(660,.15);setTimeout(()=>snd(990,.25),120)},bad=()=>snd(170,.35,"sawtooth");
+function toast(m){var t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(t.h);t.h=setTimeout(()=>t.hidden=true,2400)}
+function burst(x,y,n){for(var i=0;i<n;i++){var e=document.createElement("span"),a=Math.random()*6.28,d=60+Math.random()*180;e.className="pt";e.textContent=["⭐","✨","💫","🌟"][i%4];e.style.cssText="left:"+x+"px;top:"+y+"px;font-size:"+(14+Math.random()*16)+"px;--x:"+Math.cos(a)*d+"px;--y:"+Math.sin(a)*d+"px";document.body.appendChild(e);setTimeout(()=>e.remove(),1000)}}
+function show(id){["menu","map","game","result","learn","how","stats","cert"].forEach(s=>$(s).hidden=s!==id);if(id=="menu")rMenu();if(id=="map")rMap();if(id=="stats")rStats();scrollTo(0,0)}
+
+var SHIP='<svg viewBox="0 0 64 64" width="48" height="48"><path d="M32 4c8 10 10 22 8 36H24c-2-14 0-26 8-36z" fill="#e6f4ff"/><circle cx="32" cy="22" r="5" fill="#35f3ff"/><path d="M24 36L10 50l14-4zM40 36l14 14-14-4z" fill="#ff3df2"/><path d="M28 44h8l-4 16z" fill="#ffb13d"/></svg>';
+$("hero").innerHTML=SHIP;
+
+var DF=[0,0,1,1,2],DN=["EASY","MEDIUM","HARD"];
+var P=[
+{n:"Combinatorics Planet",s:"Kombinatorika",b:"💎 Combo Crystal",q:[
+["Pesawat Nova memiliki 4 pilihan mesin dan 3 pilihan sayap. Berapa banyak kombinasi pesawat yang dapat dibuat?","12",["7","24","9"],"Aturan perkalian: 4 × 3 = 12."],
+["Dari 6 astronot akan dipilih 2 orang untuk berjalan di luar angkasa (urutan tidak penting). Berapa banyak pilihan tim?","15",["12","30","10"],"Kombinasi C(6,2) = 6!/(2!·4!) = (6×5)/2 = 15."],
+["Tim ekspedisi terdiri dari 2 astronot yang dipilih dari 5 astronot dan 2 ilmuwan dari 4 ilmuwan. Berapa banyak tim berbeda?","60",["30","20","120"],"C(5,2) × C(4,2) = 10 × 6 = 60."],
+["Dari 7 modul penelitian, kapten memilih 3 modul untuk dibawa ke Planet Zeta. Berapa banyak pilihan?","35",["21","210","42"],"C(7,3) = (7×6×5)/(3×2×1) = 35."],
+["Dari 6 astronot dan 4 ilmuwan dibentuk tim 4 orang dengan minimal 1 ilmuwan. Berapa banyak tim?","195",["210","225","185"],"Semua tim: C(10,4) = 210. Tanpa ilmuwan: C(6,4) = 15. Minimal 1 ilmuwan: 210 − 15 = 195."]]},
+{n:"Counting Nebula",s:"Kaidah Pencacahan",b:"🌌 Nebula Navigator",q:[
+["Astronot memiliki 3 jalur menuju Planet X dan 4 jalur menuju Planet Y. Jika harus melewati keduanya secara berurutan, berapa banyak rute yang tersedia?","12",["7","16","24"],"Dua tahap berurutan → aturan perkalian: 3 × 4 = 12."],
+["Stasiun luar angkasa dapat dicapai lewat 3 jalur darat atau 5 jalur udara (pilih salah satu). Berapa banyak cara mencapainya?","8",["15","2","35"],"Pilih salah satu → aturan penjumlahan: 3 + 5 = 8."],
+["Kode pintu pesawat terdiri dari 3 digit angka 0–9 tanpa angka berulang. Berapa banyak kode yang mungkin?","720",["1.000","504","729"],"Digit pertama 10 pilihan, kedua 9, ketiga 8: 10 × 9 × 8 = 720."],
+["Dari angka 1, 2, 3, 4, 5 disusun kode 3 digit genap tanpa pengulangan (diagram pohon dimulai dari satuan). Berapa banyak kode?","24",["36","60","48"],"Satuan: 2 pilihan (2 atau 4); ratusan: 4 sisa angka; puluhan: 3 sisa angka. 2 × 4 × 3 = 24."],
+["Kode akses 3 digit (0–9, boleh berulang) harus diawali angka 1 atau diakhiri angka 5. Berapa banyak kode?","190",["200","100","210"],"n(A) = 1×10×10 = 100; n(B) = 10×10×1 = 100; n(A∩B) = 1×10×1 = 10. Total = 100 + 100 − 10 = 190."]]},
+{n:"Permutation Galaxy",s:"Permutasi",b:"🌀 Permutation Pilot",q:[
+["Terdapat 5 astronot yang akan menempati 3 kursi berbeda di pesawat. Berapa banyak susunan yang mungkin?","60",["15","120","10"],"P(5,3) = 5!/2! = 5 × 4 × 3 = 60."],
+["Empat astronot berbaris rapi memasuki kapsul. Berapa banyak urutan barisan yang mungkin?","24",["12","16","48"],"4! = 4 × 3 × 2 × 1 = 24."],
+["Berapa banyak susunan huruf berbeda dari kata METEOR?","360",["720","180","120"],"6 huruf dengan E sebanyak 2: 6!/2! = 720/2 = 360."],
+["Enam astronot duduk melingkar mengelilingi meja kendali. Berapa banyak susunan duduk yang berbeda?","120",["720","60","24"],"Permutasi siklis: (6 − 1)! = 5! = 120."],
+["Berapa banyak susunan huruf berbeda dari kata MISSIONS?","3.360",["6.720","1.680","40.320"],"8 huruf; S sebanyak 3 dan I sebanyak 2: 8!/(3!·2!) = 40.320/12 = 3.360."]]},
+{n:"Probability Void",s:"Peluang",b:"🕳️ Probability Pioneer",q:[
+["Kotak penyimpanan berisi 5 kristal biru, 3 kristal merah, dan 2 kristal hijau. Jika satu kristal diambil acak, berapa peluang mendapat kristal merah?","3/10",["3/7","1/3","1/2"],"n(S) = 10, n(merah) = 3, sehingga P = 3/10."],
+["Sebuah dadu bersisi 6 dilempar sekali. Ruang sampelnya S = {1,…,6}. Berapa peluang muncul mata dadu prima?","1/2",["1/3","2/3","1/6"],"Prima: 2, 3, 5 → 3 titik sampel. P = 3/6 = 1/2."],
+["Peluang terjadinya badai meteor hari ini adalah 0,35. Berapa peluang badai meteor tidak terjadi?","0,65",["0,35","0,45","0,75"],"Peluang komplemen: P(A') = 1 − P(A) = 1 − 0,35 = 0,65."],
+["Dua dadu dilempar bersamaan. Berapa peluang jumlah kedua mata dadu adalah 8?","5/36",["1/6","1/9","7/36"],"n(S) = 36. Jumlah 8: (2,6), (3,5), (4,4), (5,3), (6,2) = 5 titik. P = 5/36."],
+["Dari kotak berisi 5 kristal biru, 3 merah, dan 2 hijau diambil 2 kristal sekaligus. Berapa peluang keduanya biru?","2/9",["1/4","2/5","4/9"],"n(S) = C(10,2) = 45; n(2 biru) = C(5,2) = 10. P = 10/45 = 2/9."]]}
+];
+var BD=["Combo Crystal","Nebula Navigator","Permutation Pilot","Probability Pioneer"];
+
+function rMenu(){$("hi").textContent=fm(S.hi);$("lvm").textContent=lv();$("nm").value=S.name;$("un").value=S.user;$("kl").value=S.cls;$("pgm").style.width=cl()*20+"%";$("pgt").textContent="Perjalanan: "+cl()+" dari 5 misi selesai"}
+function go(){var n=$("nm").value.trim(),u=$("un").value.trim(),k=$("kl").value.trim(),e=$("nmerr");
+  if(n.length<2){e.textContent="Isi nama lengkap (minimal 2 huruf).";return}
+  if(!/^[A-Za-z0-9_.-]{3,16}$/.test(u)){e.textContent="Username 3–16 karakter: huruf, angka, _ . - (tanpa spasi).";return}
+  if(k.length<1){e.textContent="Isi kelas kamu.";return}
+  e.textContent="";S.name=n;S.user=u;S.cls=k;sv();show("map")}
+var shipAt=null;
+function rMap(){
+  $("mi").textContent="👨‍🚀 "+(S.user?"@"+S.user:S.name)+" · Lv "+lv();$("mxp").textContent=fm(S.xp);$("mco").textContent=fm(S.coins);$("pgp").style.width=cl()*20+"%";
+  var h='<div id="ship">'+SHIP+'</div><span class="ast" style="left:8%;top:6px">☄️</span><span class="ast" style="right:6%;top:20px;animation-delay:-3s">🪨</span>';
+  for(var i=0;i<5;i++){var lk=i==4?!S.done.every(Boolean):(i>0&&!S.done[i-1]),dn=i==4?S.fin:S.done[i];
+    h+='<button class="nd p'+i+(lk?" lk":"")+'" id="pl'+i+'" onclick="fly('+i+')"><div class="sph">'+(dn?'<span class="bd">'+(i==4?"👑":BD_I(i))+'</span>':"")+'</div><b>'+(i==4?"FINAL GALAXY CHALLENGE":P[i].n.toUpperCase())+'</b><small>'+(lk?"🔒 Terkunci":i==4?"10 soal campuran":P[i].s)+'</small></button>'}
+  $("mapbox").innerHTML=h;$("certb").hidden=!S.fin;
+  var f=shipAt===null?0:shipAt,el=$("pl"+f),sh=$("ship");sh.style.transition="none";sh.style.transform="translate("+(el.offsetLeft+el.offsetWidth/2-24)+"px,"+(el.offsetTop-52)+"px)";sh.getBoundingClientRect();sh.style.transition="";
+}
+var BD_I=i=>["💎","🌌","🌀","🕳️"][i];
+function fly(p){
+  var lk=p==4?!S.done.every(Boolean):(p>0&&!S.done[p-1]);
+  if(lk){toast("🔒 Selesaikan planet sebelumnya dulu");bad();return}
+  var el=$("pl"+p);$("ship").style.transform="translate("+(el.offsetLeft+el.offsetWidth/2-24)+"px,"+(el.offsetTop-52)+"px)";snd(300,.8,"triangle");shipAt=p;
+  setTimeout(()=>begin(p),1000);
+}
+
+function begin(p){
+  var qs;
+  if(p==4){var all=[];P.forEach(pl=>pl.q.forEach((q,j)=>all.push({q:q,d:DF[j]})));qs=shuf(all).slice(0,10)}
+  else qs=P[p].q.map((q,j)=>({q:q,d:DF[j]}));
+  if(G)clearInterval(G.tm);
+  G={p:p,qs:qs,i:0,sc:0,st:0,c:0,xp:0,co:0,lock:0,pause:0};
+  $("ov").hidden=true;show("game");nq();
+}
+function nq(){
+  var Q=G.qs[G.i],c=Q.q;G.opts=shuf([c[1]].concat(c[2]));G.lock=0;G.T=G.t=Q.d==0?0:Q.d==1?30:45;
+  $("gp").textContent=(G.p==4?"FINAL":P[G.p].n)+" · "+(G.i+1)+"/"+G.qs.length;$("gs").textContent=G.sc;$("gk").textContent=G.st>1?"🔥 x"+G.st:"";
+  $("gb").style.width=G.i/G.qs.length*100+"%";$("gd").textContent=DN[Q.d];$("gd").className="dif d"+Q.d;$("gq").textContent=c[0];
+  $("go").innerHTML=G.opts.map((o,i)=>'<button class="op" onclick="ans('+i+')">'+String.fromCharCode(65+i)+'. '+o+'</button>').join("");
+  $("fb").hidden=true;tt();clearInterval(G.tm);if(G.t)G.tm=setInterval(()=>{if(G.pause)return;G.t--;tt();if(G.t<=0)ans(-1)},1000);
+}
+function tt(){var e=$("gt");e.hidden=!G.T;e.textContent="⏱ "+G.t+"s";e.className="chip t"+(G.t<=8?" lo":"")}
+function ans(k){
+  if(G.lock||G.pause)return;G.lock=1;clearInterval(G.tm);
+  var Q=G.qs[G.i],c=Q.q,right=k>=0&&G.opts[k]===c[1],btn=$("go").children,msg;
+  for(var i=0;i<btn.length;i++){btn[i].disabled=true;if(G.opts[i]===c[1])btn[i].classList.add("ok")}
+  S.ans++;
+  if(right){var tb=G.T?G.t*2:0,sb=Math.min(G.st*25,100),pts=[100,150,200][Q.d]+tb+sb;G.st++;G.c++;G.sc+=pts;G.xp+=[10,15,20][Q.d];G.co+=[5,8,12][Q.d];S.cor++;S.ms=Math.max(S.ms,G.st);
+    ok();var r=btn[k].getBoundingClientRect();burst(r.left+r.width/2,r.top,10);msg="✅ Benar! +"+pts+" poin"+(sb?" (bonus beruntun +"+sb+")":"")+(tb?" (bonus waktu +"+tb+")":"")}
+  else{G.st=0;bad();if(k>=0)btn[k].classList.add("no");msg=k<0?"⏰ Waktu habis!":"❌ Belum tepat."}
+  $("gs").textContent=G.sc;$("gk").textContent=G.st>1?"🔥 x"+G.st:"";
+  var last=G.i==G.qs.length-1;
+  $("fb").innerHTML="<b>"+msg+"</b><br>Jawaban: <b>"+c[1]+"</b><br>"+c[3]+'<button class="btn pk" onclick="nxt()">'+(last?"Lihat hasil →":"Soal berikutnya →")+"</button>";$("fb").hidden=false;$("fb").scrollIntoView({block:"nearest",behavior:"smooth"});
+}
+function nxt(){G.i++;G.i>=G.qs.length?fin():nq()}
+
+var A=[["🚀 First Launch","Selesaikan misi pertama",()=>S.done.some(Boolean)],["🔥 Streak x5","5 jawaban benar beruntun",()=>S.ms>=5],["🎯 Perfect Mission","Semua benar dalam satu misi",()=>G&&G.c==G.qs.length],["🪙 Coin Collector","Kumpulkan 100 galaxy coins",()=>S.coins>=100],["👑 Master of the Galaxy","Lulus Final Galaxy Challenge",()=>S.fin]];
+function fin(){
+  var p=G.p,n=G.qs.length,pass=p==4?G.c>=7:G.c>=3,first=pass&&!(p==4?S.fin:S.done[p]),bonus=first?50:0,oldL=lv();
+  S.xp+=G.xp+bonus;S.coins+=G.co+(first?20:0);S.tot+=G.sc;S.hi=Math.max(S.hi,G.sc);
+  if(first){p==4?S.fin=1:S.done[p]=1}
+  var nw=[];A.forEach(a=>{if(S.ach.indexOf(a[0])<0&&a[2]()){S.ach.push(a[0]);nw.push(a[0])}});
+  sv();var st=G.c==n?3:G.c>=n*.7?2:pass?1:0;
+  $("rb").innerHTML='<h2>'+(pass?"MISI BERHASIL!":"MISI BELUM TUNTAS")+'</h2><div class="stars">'+"⭐".repeat(st)+"☆".repeat(3-st)+'</div><p style="color:var(--mu)">'+(p==4?"Final Galaxy Challenge":P[p].n)+" · Benar "+G.c+"/"+n+(pass?"":" (butuh "+(p==4?7:3)+")")+'</p>'+
+  '<div class="gr"><div><b>'+G.sc+'</b>Skor</div><div><b>+'+(G.xp+bonus)+'</b>XP</div><div><b>+'+(G.co+(first?20:0))+'</b>Coins</div><div><b>Lv '+lv()+'</b>Level</div></div>'+
+  (first?'<p style="color:var(--gd);font-size:21px">'+(p==4?"👑 Gelar: MASTER OF THE GALAXY":"Badge baru: "+P[p].b)+'</p>':"")+
+  (lv()>oldL?'<p style="color:var(--cy)">⬆ Naik ke level '+lv()+'!</p>':"")+(nw.length?'<p style="color:var(--pk)">🏅 Achievement: '+nw.join(", ")+'</p>':"")+
+  (p==4&&pass?'<button class="btn pk" onclick="rCert()">🏆 Lihat Sertifikat</button>':"")+
+  '<button class="btn" onclick="begin('+p+')">↻ '+(pass?"Main lagi":"Coba lagi")+'</button><button class="btn gh" onclick="show(\'map\')">Kembali ke Galaxy Map</button>';
+  show("result");if(pass){snd(523,.2);setTimeout(()=>snd(784,.2),180);setTimeout(()=>snd(1047,.4),360);[.25,.5,.75].forEach(f=>setTimeout(()=>burst(innerWidth*f,innerHeight*.35,26),f*600))}else bad();
+}
+function pz(){if(!G||G.lock&&0)return;G.pause=1;$("ov").hidden=false}
+function rz(){G.pause=0;$("ov").hidden=true}
+function quit(){clearInterval(G.tm);$("ov").hidden=true;G=null;show("map")}
+
+function rCert(){
+  $("cb").innerHTML='<p class="o" style="color:var(--mu);font-size:13px">SERTIFIKAT DIGITAL · ASTRO MATH</p><h2>MASTER OF THE GALAXY</h2><p>Dengan bangga dianugerahkan kepada</p><div class="nm"></div><p id="cid" style="color:var(--mu)"></p><p>atas keberhasilan menaklukkan seluruh planet dan Final Galaxy Challenge.</p><div class="gr"><div><b>'+fm(S.tot)+'</b>Total skor</div><div><b>'+cl()+' / 5</b>Misi selesai</div><div><b>Lv '+lv()+'</b>Level</div></div><p style="color:var(--mu)">'+new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})+'</p>';
+  $("cb").querySelector(".nm").textContent=S.name;$("cid").textContent="@"+S.user+" · Kelas "+S.cls;show("cert");burst(innerWidth/2,innerHeight/3,40);
+}
+function rStats(){
+  var ac=S.ans?Math.round(S.cor/S.ans*100):0;
+  $("sg").innerHTML=[[S.name||"-","Nama"],["@"+(S.user||"-"),"Username"],[S.cls||"-","Kelas"],[lv(),"Level"],[fm(S.xp),"XP"],[fm(S.coins),"Coins"],[fm(S.hi),"Skor tertinggi"],[fm(S.tot),"Total skor"],[S.cor+"/"+S.ans,"Benar / dijawab"],[ac+"%","Akurasi"],[S.ms,"Streak terbaik"],[cl()+"/5","Misi selesai"]].map(x=>"<div><b>"+x[0]+"</b>"+x[1]+"</div>").join("");
+  $("sa").innerHTML=A.map(a=>'<div class="ac'+(S.ach.indexOf(a[0])>=0?" on":"")+'"><span style="font-size:24px">'+a[0].split(" ")[0]+'</span><span><b>'+a[0].slice(3)+'</b><br><small style="color:var(--mu)">'+a[1]+"</small></span></div>").join("")+
+  '<p style="color:var(--mu)">Badge: '+(S.done.map((d,i)=>d?BD[i]:"").filter(Boolean).join(", ")||"belum ada")+"</p>";$("rs").textContent="Reset semua progres";
+}
+function rst(){var b=$("rs");if(!b.c){b.c=1;b.textContent="Tekan lagi untuk konfirmasi reset";setTimeout(()=>{b.c=0;b.textContent="Reset semua progres"},3000);return}
+  b.c=0;S={user:"",cls:"",name:"",xp:0,coins:0,hi:0,tot:0,done:[0,0,0,0],fin:0,ach:[],ans:0,cor:0,ms:0};shipAt=null;sv();rStats();toast("Progres direset")}
+
+var T=[
+["1. Pengertian Kombinatorika","Cabang matematika untuk menghitung banyaknya susunan atau pilihan objek tanpa mendata satu per satu. Kombinasi adalah memilih r objek dari n objek tanpa memperhatikan urutan.","C(n,r) = n! / (r!·(n−r)!)","Pilih 2 dari 5 astronot untuk misi EVA.",["Tentukan n = 5, r = 2.","C(5,2) = 5!/(2!·3!)","= (5×4)/(2×1) = 10 pilihan."]],
+["2. Kaidah Penjumlahan & Perkalian","Penjumlahan dipakai jika memilih SALAH SATU dari beberapa cara yang tidak terjadi bersamaan. Perkalian dipakai jika ada tahap yang dilakukan BERURUTAN.","Penjumlahan: n₁ + n₂   |   Perkalian: n₁ × n₂ × …","3 jalur ke Planet X, lalu 4 jalur ke Planet Y. Berapa rute?",["Dua tahap berurutan, jadi gunakan perkalian.","3 × 4 = 12 rute."]],
+["3. Diagram Pohon","Cara menggambar semua kemungkinan hasil secara bercabang, tahap demi tahap. Banyaknya ujung cabang sama dengan hasil kali banyak cabang tiap tahap.","Jumlah ujung = cabang tahap 1 × cabang tahap 2 × …","Melempar 1 koin lalu 1 dadu.",["Tahap 1: koin punya 2 cabang (A, G).","Tahap 2: tiap cabang punya 6 cabang dadu.","Total 2 × 6 = 12 hasil."]],
+["4. Faktorial","Hasil kali bilangan bulat positif dari n turun sampai 1. Ditetapkan 0! = 1.","n! = n × (n−1) × … × 2 × 1","Hitung 5!/3!.",["5! = 5×4×3!","Bagi 3!: 5×4 = 20."]],
+["5. Permutasi (Unsur Berbeda)","Susunan r objek dari n objek berbeda dengan memperhatikan urutan.","P(n,r) = n! / (n−r)!","5 astronot menempati 3 kursi berbeda.",["n = 5, r = 3.","P(5,3) = 5!/2! = 120/2","= 60 susunan."]],
+["6. Permutasi Unsur Sama","Jika ada unsur yang sama sebanyak k₁, k₂, …, banyaknya susunan dikurangi dengan membaginya dengan faktorial unsur sama itu.","P = n! / (k₁!·k₂!·…)","Susunan huruf kata RADAR.",["5 huruf: R ada 2, A ada 2, D ada 1.","5!/(2!·2!) = 120/4","= 30 susunan."]],
+["7. Permutasi Siklis","Susunan n objek berbeda yang melingkar. Satu objek dijadikan patokan, sisanya diatur.","P = (n−1)!","5 astronot duduk melingkar.",["n = 5.","(5−1)! = 4!","= 24 susunan."]],
+["8. Konsep Peluang","Ukuran seberapa mungkin suatu kejadian terjadi. Nilainya antara 0 (mustahil) sampai 1 (pasti).","P(A) = n(A) / n(S)","Peluang dadu bermata genap.",["n(S) = 6.","A = {2,4,6}, n(A) = 3.","P(A) = 3/6 = 1/2."]],
+["9. Ruang Sampel & Titik Sampel","Ruang sampel (S) adalah himpunan semua hasil yang mungkin. Setiap anggotanya disebut titik sampel.","n(S) = banyak titik sampel","Dua koin dilempar. Peluang tepat satu angka?",["S = {AA, AG, GA, GG}, n(S) = 4.","Tepat satu angka: {AG, GA}, n = 2.","P = 2/4 = 1/2."]],
+["10. Peluang Komplemen & Kejadian Majemuk","Komplemen A′ adalah kejadian A tidak terjadi. Kejadian majemuk menggabungkan dua kejadian (A atau B).","P(A′) = 1 − P(A)   |   P(A∪B) = P(A) + P(B) − P(A∩B)","Dadu: peluang muncul genap atau lebih dari 4.",["A = {2,4,6}, B = {5,6}, A∩B = {6}.","P = 3/6 + 2/6 − 1/6","= 4/6 = 2/3. (Jika saling lepas, P(A∩B) = 0.)"]]];
+$("lc").innerHTML=T.map(t=>"<details><summary>"+t[0]+"</summary><p>"+t[1]+'</p><div class="fm">'+t[2]+"</div><p><b>Contoh:</b> "+t[3]+"</p><ol>"+t[4].map(s=>"<li>"+s+"</li>").join("")+"</ol></details>").join("");
+
+rMenu();
+(function(){var c=$("st"),x=c.getContext("2d"),s=[],W,H;
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight;s=[];for(var i=0;i<Math.min(170,W/5);i++)s.push({x:Math.random()*W,y:Math.random()*H,z:Math.random()*2+.3,h:[190,260,310][i%3]})}
+rs();addEventListener("resize",rs);
+(function f(){x.clearRect(0,0,W,H);s.forEach(a=>{a.y+=a.z*.4;if(a.y>H){a.y=0;a.x=Math.random()*W}x.fillStyle="hsla("+a.h+",90%,82%,"+(.35+a.z/3)+")";x.beginPath();x.arc(a.x,a.y,a.z*.8,0,6.3);x.fill()});requestAnimationFrame(f)})()})();
+</script>
+</body>
+</html>
